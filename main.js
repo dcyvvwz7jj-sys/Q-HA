@@ -310,7 +310,8 @@ document.addEventListener('DOMContentLoaded', () => {
                             guests_count: pax,
                             booking_date: dateStr,
                             time_slot: timeSlot,
-                            special_requests: notes || null
+                            special_requests: notes || null,
+                            status: 'booked'
                         }
                     ]);
 
@@ -321,6 +322,16 @@ document.addEventListener('DOMContentLoaded', () => {
                 const msgPrefix = `คุณ ${name}<br>วันที่: ${dateStr}<br>เวลา: ${timeSlot}<br>จำนวน: ${pax} ท่าน<br><br>`;
                 
                 if (cart.length > 0 && bookingCartNote && bookingCartNote.style.display === 'block') {
+                    // Insert cart items into orders table linked by the same refKey
+                    await supabaseClient.from('orders').insert([{
+                        ref_key: refKey,
+                        customer_name: name,
+                        delivery_address: 'Dine-in (สั่งล่วงหน้าพร้อมโต๊ะ)',
+                        payment_method: 'pay_at_store',
+                        total_price: cart.reduce((sum, item) => sum + item.price, 0),
+                        items: cart
+                    }]);
+
                     showResultModal(
                         "<i class='fa-solid fa-check-circle'></i> จองโต๊ะสำเร็จ!",
                         msgPrefix + "นกฮูกจะนำจดหมายยืนยันไปส่งให้คุณเร็วๆนี้ พร้อมกับเตรียมเมนูในตะกร้าไว้ให้คุณ 🦉✉️<br>โปรดแสดง QR Code และรหัสอ้างอิงนี้เมื่อมาถึงร้าน",
@@ -580,5 +591,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
         modal.classList.add('active');
     }
+
+    // Staff Login Handler
+    const staffBtns = document.querySelectorAll('.staff-login-btn');
+    staffBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.location.href = 'admin.html';
+        });
+    });
 
 });
