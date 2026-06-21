@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Magic Cafe | ระบบจัดการ (Admin Dashboard)</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body style="padding-top: 100px;">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo"><i class="fa-solid fa-hat-wizard"></i> Staff Panel</div>
+        <ul class="nav-links">
+            <li><a href="index.html"><i class="fa-solid fa-store"></i> กลับหน้าร้าน</a></li>
+        </ul>
+    </nav>
+
+    <!-- Admin Content -->
+    <div class="admin-container" style="margin-bottom: 50px;">
+        <div class="admin-header">
+            <h2 style="color: var(--color-gold);"><i class="fa-solid fa-clipboard-list"></i> คิวจองโต๊ะวันนี้ (Daily Queues)</h2>
+            <div id="current-date" style="color: var(--color-text-muted); font-size: 1.1rem; margin-top: 10px;"></div>
+        </div>
+        
+        <div class="table-responsive">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>เวลา</th>
+                        <th>รหัสอ้างอิง</th>
+                        <th>ชื่อลูกค้า</th>
+                        <th>จำนวน</th>
+                        <th>สถานะ</th>
+                        <th>จัดการ (Action)</th>
+                    </tr>
+                </thead>
+                <tbody id="queue-body">
+                    <!-- Data will be populated here by JS -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Table Assignment Modal -->
+    <div class="modal-overlay" id="table-modal">
+        <div class="modal-content" style="max-width: 400px; text-align: center;">
+            <h2 style="color: var(--color-gold); margin-bottom: 20px;"><i class="fa-solid fa-chair"></i> ยืนยัน Check-in</h2>
+            <p id="checkin-info" style="margin-bottom: 20px; color: #fff; font-size: 1.1rem;"></p>
+            <div class="input-group">
+                <input type="text" id="assign-table-input" placeholder="ระบุหมายเลขโต๊ะ (เช่น T-05)" style="text-align: center; font-size: 1.1rem;">
+            </div>
+            <div style="display: flex; gap: 10px; margin-top: 25px;">
+                <button id="cancel-checkin" class="btn w-100" style="background: transparent; border: 1px solid #fff; color: #fff;">ยกเลิก</button>
+                <button id="confirm-checkin" class="btn btn-primary w-100">ยืนยัน</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Magic Cafe | เมนูเวทมนตร์</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Outfit:wght@300;400;600&family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" type="text/css" href="https://npmcdn.com/flatpickr/dist/themes/dark.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-body">
+
+    <div id="sparkle-container"></div>
+
+    <!-- Booking Modal -->
+    <div id="booking-modal" class="modal-overlay">
+        <div class="modal-content booking-content">
+            <div class="modal-header">
+                <i class="fa-solid fa-chair"></i>
+                <h2>จองโต๊ะเวทมนตร์</h2>
+                <button id="close-booking" class="close-btn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <p id="booking-cart-note" style="color: var(--color-gold); font-size: 0.9rem; margin-bottom: 1rem; display: none;">
+                    <i class="fa-solid fa-check-circle"></i> เมนูในตะกร้าของคุณจะถูกเตรียมไว้ให้เมื่อคุณมาถึง
+                </p>
+                <form id="booking-form" class="magic-form">
+                    <div class="form-group">
+                        <label>ชื่อ-นามสกุล (ผู้จอง)</label>
+                        <input type="text" id="book-name" required placeholder="ชื่อสำหรับเรียกคิว" style="width: 100%; padding: 12px; background: rgba(0,0,0,0.5); border: 1px solid rgba(212, 175, 55, 0.4); border-radius: 6px; color: #fff; font-family: var(--font-body);">
+                    </div>
+                    <div class="form-group">
+                        <label>เบอร์โทรศัพท์ (นกฮูกสื่อสาร)</label>
+                        <input type="tel" id="book-phone" required placeholder="เช่น 081-234-5678" style="width: 100%; padding: 12px; background: rgba(0,0,0,0.5); border: 1px solid rgba(212, 175, 55, 0.4); border-radius: 6px; color: #fff; font-family: var(--font-body);">
+                    </div>
+                    <div class="form-group">
+                        <label>จำนวนที่นั่ง</label>
+                        <input type="number" id="book-pax" min="1" max="20" required placeholder="จำนวนแม่มด/พ่อมด" style="width: 100%; padding: 12px; background: rgba(0,0,0,0.5); border: 1px solid rgba(212, 175, 55, 0.4); border-radius: 6px; color: #fff; font-family: var(--font-body);">
+                    </div>
+                    <div class="form-group">
+                        <label>วันที่ต้องการจอง (ปิดวันเสาร์)</label>
+                        <input type="date" id="book-date" required style="width: 100%; padding: 12px; background: rgba(0,0,0,0.5); border: 1px solid rgba(212, 175, 55, 0.4); border-radius: 6px; color: #fff; font-family: var(--font-body);">
+                    </div>
+                    <div class="form-group">
+                        <label>เลือกรอบเวลา (Time Slot)</label>
+                        <div class="time-slots" id="booking-time-slots">
+                            <label class="slot-radio"><input type="radio" name="timeslot" value="10:00 - 12:00" required> <span>10:00 - 12:00</span></label>
+                            <label class="slot-radio"><input type="radio" name="timeslot" value="12:00 - 14:00"> <span>12:00 - 14:00</span></label>
+                            <label class="slot-radio"><input type="radio" name="timeslot" value="14:00 - 16:00"> <span>14:00 - 16:00</span></label>
+                            <label class="slot-radio"><input type="radio" name="timeslot" value="16:00 - 18:00"> <span>16:00 - 18:00</span></label>
+                            <label class="slot-radio"><input type="radio" name="timeslot" value="18:00 - 20:00"> <span>18:00 - 20:00</span></label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>คำสาป หรือ ความต้องการพิเศษ (ถ้ามี)</label>
+                        <textarea id="book-notes" rows="2" placeholder="เช่น ขอเก้าอี้เด็ก, แพ้ถั่ว..." style="width: 100%; padding: 12px; background: rgba(0,0,0,0.5); border: 1px solid rgba(212, 175, 55, 0.4); border-radius: 6px; color: #fff; font-family: var(--font-body);"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">ยืนยันการจองคิว</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="modal-overlay">
+        <div class="modal-content booking-content">
+            <div class="modal-header">
+                <i class="fa-solid fa-utensils"></i>
+                <h2>สั่งอาหาร</h2>
+                <button id="close-checkout" class="close-btn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+            <div style="margin-bottom: 20px; font-size: 1.2rem;">
+                ยอดที่ต้องชำระ: <strong id="final-total" style="color: var(--color-gold);">0 ฿</strong>
+            </div>
+            <form id="checkout-form">
+                <div class="form-group">
+                    <label>รูปแบบการสั่ง</label>
+                    <select id="order-type-select" required>
+                        <option value="delivery">นกฮูกจัดส่ง / กลับบ้าน</option>
+                        <option value="dine-in">ทานที่ร้าน (Dine-in)</option>
+                    </select>
+                </div>
+                <div class="form-group" id="address-group">
+                    <label>ที่อยู่สำหรับจัดส่ง</label>
+                    <textarea id="delivery-address" rows="3" required placeholder="เช่น ห้องนั่งเล่นรวมกริฟฟินดอร์..."></textarea>
+                </div>
+                <div class="form-group" id="table-group" style="display: none;">
+                    <label>หมายเลขโต๊ะ (ถ้ามี)</label>
+                    <input type="text" id="table-number" placeholder="เช่น T-01 หรือสั่งหน้าเคาน์เตอร์">
+                </div>
+                <div class="form-group">
+                    <label>วิธีชำระเงิน</label>
+                    <select id="payment-method-select" required>
+                        <option value="transfer">โอนเงินเวทมนตร์ (PromptPay)</option>
+                        <option value="cash">ชำระเงินสด (Cash)</option>
+                        <option value="gringotts">หักจากตู้เซฟกริงกอตส์</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">ยืนยันการสั่งซื้อ</button>
+            </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h2><i class="fa-solid fa-shopping-cart"></i> ตะกร้าเวทมนตร์</h2>
+            <button id="close-cart" class="close-btn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-items" id="cart-items-container"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>ยอดรวม:</span>
+                <span id="cart-total-price">0 ฿</span>
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <button class="btn btn-primary w-100 open-checkout-btn-cart" style="padding: 10px; font-size: 0.9rem;">สั่งอาหาร</button>
+                <button class="btn btn-secondary w-100 open-booking-btn-cart" style="padding: 10px; font-size: 0.9rem;">จองโต๊ะล่วงหน้า</button>
+            </div>
+        </div>
+    </div>
+    <div id="cart-overlay" class="cart-overlay"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar" style="background: rgba(13, 8, 6, 1);">
+        <div class="logo">
+            <i class="fa-solid fa-hat-wizard"></i>
+            <span>Magic Cafe</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">หน้าแรก</a></li>
+            <li><a href="menu.html" class="active">เมนูเวทมนตร์</a></li>
+            <li><a href="sorting.html">หมวกคัดสรร</a></li>
+            <li><a href="contact.html">ติดต่อเรา</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="cart-btn" id="open-cart-btn">
+                <i class="fa-solid fa-cauldron"></i>
+                <i class="fa-solid fa-shopping-cart"></i>
+                <span class="cart-count">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu-section page-section">
+        <div class="section-title">
+            <h2>เมนูเวทมนตร์ทั้งหมด (13 รายการ)</h2>
+            <div class="divider"></div>
+        </div>
+        <div class="menu-grid" id="menu-grid-container">
+            <!-- Populated by JS -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <i class="fa-solid fa-hat-wizard"></i> Magic Cafe
+            </div>
+            <p>เปิดบริการทุกวัน: 10:00 - 22:00 น.</p>
+            <div class="social-links">
+                <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                <a href="https://www.instagram.com/teer4pon_a9" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+            </div>
+            <p class="copyright">&copy; 2026 The Magic Cafe. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="main.js"></script>
+</body>
+</html>
